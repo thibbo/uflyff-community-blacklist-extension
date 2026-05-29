@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <header>
+      <img src="../icons/icon48.png" alt="" class="logo">
+      <h1>FlyFF Community Blacklist</h1>
+    </header>
+
+    <div id="logged-out">
+      <p>Sign in with Discord to vote on the community blacklist.</p>
+      <button id="ranking-btn" class="btn-secondary">Open Character Ranking</button>
+      <button id="blacklist-btn" class="btn-secondary">View blacklist</button>
+      <button id="login-btn" class="btn-discord">Sign in with Discord</button>
+    </div>
+
+    <div id="logged-in" hidden>
+      <div class="profile">
+        <img id="avatar" alt="">
+        <div>
+          <strong id="username"></strong>
+          <span id="mod-badge" class="mod-badge" hidden>Moderator</span>
+          <span class="status">Connected</span>
+        </div>
+      </div>
+      <div class="limits">
+        <p id="limits-text">Limits: 1 vote/hour · 5 votes/day</p>
+      </div>
+      <button id="ranking-btn2" class="btn-secondary">Open Character Ranking</button>
+      <button id="blacklist-btn2" class="btn-secondary">View blacklist</button>
+      <button id="mod-btn" class="btn-mod" hidden>Moderator panel</button>
+      <button id="logout-btn" class="btn-logout">Sign out</button>
+    </div>
+
+    <p id="error" class="error" hidden></p>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

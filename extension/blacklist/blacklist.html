@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlyFF Community Blacklist — List</title>
+  <link rel="stylesheet" href="blacklist.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>FlyFF Community Blacklist</h1>
+        <p class="sub">Public list — no Discord sign-in required. Filter by hashtag, name, or comment.</p>
+      </div>
+      <div class="actions">
+        <button id="refresh">Refresh</button>
+      </div>
+    </header>
+
+    <section class="filters">
+      <input id="filter-hashtag" placeholder="Hashtag (e.g. 166 or #166)" />
+      <input id="filter-name" placeholder="Name (current or past)" />
+      <input id="filter-comment" placeholder="Comment (contains…)" />
+      <select id="filter-server">
+        <option value="">All servers</option>
+        <option value="1">Lawolf</option>
+        <option value="2">Mia</option>
+        <option value="3">Glaphan</option>
+        <option value="4">Rhisis</option>
+        <option value="5">Mushpoie</option>
+        <option value="6">데미안</option>
+        <option value="8">Totemia</option>
+        <option value="11">Burudeng</option>
+        <option value="20">Flarine</option>
+        <option value="23">リシス</option>
+        <option value="25">獨眼蝙蝠</option>
+        <option value="29">FWC</option>
+      </select>
+      <button id="clear">Reset</button>
+    </section>
+
+    <section id="status" class="status" hidden></section>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Server</th>
+            <th>Name</th>
+            <th>Hashtag</th>
+            <th>Severity</th>
+            <th>Score</th>
+            <th>👎</th>
+            <th>👍</th>
+            <th>Past names</th>
+            <th>Comments</th>
+            <th>Updated</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="../shared/config-bg.js"></script>
+  <script src="blacklist.js"></script>
+</body>
+</html>
+

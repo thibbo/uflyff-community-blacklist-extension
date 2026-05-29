@@ -1,0 +1,216 @@
+.flyff-bl-name-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.flyff-bl-name-wrapper > :not(.flyff-bl-votes):not(.flyff-bl-flag) {
+  flex-shrink: 0;
+}
+
+.flyff-bl-flag {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.flyff-bl-flag-icon {
+  font-size: 14px;
+  filter: drop-shadow(0 0 2px var(--flag-color, #ef4444));
+  cursor: help;
+}
+
+.flyff-bl-votes {
+  display: inline-flex;
+  gap: 2px;
+  margin-left: 2px;
+  flex-shrink: 0;
+  opacity: 0.6;
+  transition: opacity 0.15s;
+}
+
+tr:hover .flyff-bl-votes {
+  opacity: 1;
+}
+
+.flyff-bl-btn {
+  border: 1px solid #ccc;
+  background: #fff;
+  border-radius: 4px;
+  width: 22px;
+  height: 22px;
+  font-size: 10px;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  transition: background 0.15s, border-color 0.15s;
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+.flyff-bl-btn:hover {
+  background: #f3f4f6;
+}
+
+.flyff-bl-btn-up:hover {
+  border-color: #22c55e;
+  color: #22c55e;
+}
+
+.flyff-bl-btn-down:hover {
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+.flyff-bl-flagged {
+  background-color: rgba(239, 68, 68, 0.04) !important;
+}
+
+.flyff-bl-severity-suspect {
+  border-left: 3px solid #f59e0b;
+}
+
+.flyff-bl-severity-avoid {
+  border-left: 3px solid #f97316;
+}
+
+.flyff-bl-severity-confirmed {
+  border-left: 3px solid #ef4444;
+}
+
+.flyff-bl-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+}
+
+.flyff-bl-modal {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  width: 400px;
+  max-width: 90vw;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  color: #1f2937;
+}
+
+.flyff-bl-modal h3 {
+  margin: 0 0 16px;
+  font-size: 16px;
+}
+
+.flyff-bl-modal label {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.flyff-bl-modal select,
+.flyff-bl-modal textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: inherit;
+}
+
+.flyff-bl-modal textarea {
+  height: 80px;
+  resize: vertical;
+}
+
+.flyff-bl-hint {
+  font-size: 11px;
+  color: #6b7280;
+  margin: 0 0 12px;
+}
+
+.flyff-bl-modal-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.flyff-bl-btn-cancel {
+  padding: 8px 16px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.flyff-bl-btn-submit {
+  padding: 8px 16px;
+  border: none;
+  background: #3b82f6;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.flyff-bl-btn-submit:hover {
+  background: #2563eb;
+}
+
+.flyff-bl-error {
+  color: #ef4444;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.flyff-bl-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #1f2937;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 13px;
+  z-index: 100000;
+  animation: flyff-bl-slide-in 0.3s ease;
+}
+
+.flyff-bl-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2147483646;
+  pointer-events: auto;
+  padding: 12px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(17, 24, 39, 0.92);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+}
+
+.flyff-bl-fab:hover {
+  background: rgba(17, 24, 39, 1);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.flyff-bl-fab:active {
+  transform: translateY(1px);
+}
+
+@keyframes flyff-bl-slide-in {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}

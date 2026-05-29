@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FlyFF Community Blacklist — Moderation</title>
+  <link rel="stylesheet" href="moderator.css">
+</head>
+<body>
+  <div class="mod-panel">
+    <header>
+      <h1>🛡️ Moderator panel</h1>
+      <p>Suspected brigades and manual validation</p>
+    </header>
+
+    <section id="mod-error" hidden>
+      <div class="alert alert-error" id="mod-error-text"></div>
+    </section>
+    <section id="mod-success" hidden>
+      <div class="alert alert-success" id="mod-success-text"></div>
+    </section>
+
+    <section id="access-denied" hidden>
+      <div class="alert alert-error">
+        Access denied. Your Discord account is not whitelisted as a moderator.
+      </div>
+    </section>
+
+    <div id="mod-content" hidden>
+      <section class="card">
+        <h2>⚠️ Brigade alerts (<span id="alert-count">0</span>)</h2>
+        <p class="hint">More than 10 votes in 1h on the same player. ~7 votes is normal.</p>
+        <div id="alerts-list" class="list"></div>
+      </section>
+
+      <section class="card">
+        <h2>🔴 Reported players</h2>
+        <div id="flagged-list" class="list"></div>
+      </section>
+
+      <section class="card">
+        <h2>👤 Moderator whitelist</h2>
+        <form id="mod-form">
+          <input type="text" id="discord-id" placeholder="Discord ID" required>
+          <label>
+            <input type="checkbox" id="is-mod"> Moderator
+          </label>
+          <button type="submit">Apply</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>🧪 Test mode — Player score override</h2>
+        <p class="hint">Simulate votes (without creating fake votes). Enter a hashtag and apply a score. “Clear” removes the override.</p>
+        <form id="override-form" class="override-form">
+          <input type="number" id="override-server" placeholder="Server ID (ex: 29)" required>
+          <input type="text" id="override-suffix" placeholder="Hashtag (ex: 166)" required>
+          <input type="number" id="override-down" placeholder="Downvotes" min="0">
+          <input type="number" id="override-up" placeholder="Upvotes" min="0">
+          <input type="number" id="override-score" placeholder="Weighted score (ex: -8)" step="0.1">
+          <select id="override-severity">
+            <option value="">Severity (auto)</option>
+            <option value="none">none</option>
+            <option value="suspect">suspect</option>
+            <option value="avoid">avoid</option>
+            <option value="confirmed">confirmed</option>
+          </select>
+          <button type="submit">Apply</button>
+          <button type="button" id="override-clear">Clear</button>
+        </form>
+      </section>
+    </div>
+  </div>
+  <script src="../shared/config-bg.js"></script>
+  <script type="module" src="moderator.js"></script>
+</body>
+</html>

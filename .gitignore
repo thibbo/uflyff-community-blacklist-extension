@@ -1,0 +1,14 @@
+# Config with secrets
+extension/shared/config-bg.js
+extension/shared/config.js
+
+# Supabase local CLI state (may contain project ref / DB URLs)
+.supabase/
+supabase/.temp/
+
+# Build output
+dist/
+
+# OS
+.DS_Store
+Thumbs.db

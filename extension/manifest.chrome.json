@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "FlyFF Community Blacklist",
+  "version": "1.0.0",
+  "description": "Community-driven player blacklist for FlyFF Universe rankings with weighted voting and brigade detection.",
+  "permissions": ["storage", "identity", "tabs"],
+  "host_permissions": [
+    "https://universe.flyff.com/*",
+    "https://*.supabase.co/*"
+  ],
+  "background": {
+    "service_worker": "background/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://universe.flyff.com/*/ranking/character*",
+        "https://universe.flyff.com/ranking/character*",
+        "https://universe.flyff.com/*/ranking/characters*",
+        "https://universe.flyff.com/ranking/characters*"
+      ],
+      "js": ["content/content.js"],
+      "css": ["content/content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["moderator/moderator.html", "blacklist/blacklist.html", "icons/*"],
+      "matches": ["https://universe.flyff.com/*"]
+    }
+  ]
+}
