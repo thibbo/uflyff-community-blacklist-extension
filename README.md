@@ -1,6 +1,6 @@
 # FlyFF Community Blacklist
 
-Browser extension (Chrome, Firefox, Opera) with a **free hosted community database** ([Supabase](https://supabase.com)).
+Browser extension ([Chrome](https://chromewebstore.google.com/detail/flyff-community-blacklist/ekcaicakjmcbjoaidmbhikldjefjbbhn), [Firefox](https://addons.mozilla.org/fr/firefox/addon/flyff-community-blacklist/), [Opera](https://chromewebstore.google.com/detail/flyff-community-blacklist/ekcaicakjmcbjoaidmbhikldjefjbbhn)) with a **free hosted community database** ([Supabase](https://supabase.com)).
 
 Repository: [github.com/thibbo/uflyff-community-blacklist-extension](https://github.com/thibbo/uflyff-community-blacklist-extension)
 
