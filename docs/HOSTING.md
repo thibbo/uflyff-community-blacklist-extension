@@ -71,6 +71,24 @@ A credit card is usually **not required** for a Free project (check current term
 
 The **anon** key in the extension is expected: it is public; security rules live on the server.
 
+## Free plan auto-pause
+
+Supabase **pauses Free projects** after about **7 days with little or no database activity**. Dashboard visits alone are not enough — you need real API/DB requests.
+
+A daily keep-alive is already in this repo: [`.github/workflows/keep-alive.yml`](../.github/workflows/keep-alive.yml). It runs a tiny REST `SELECT` on the `players` table.
+
+**Setup (once):**
+
+1. GitHub repo → **Settings** → **Secrets and variables** → **Actions**
+2. Add:
+   - `SUPABASE_URL` — e.g. `https://abcdefgh.supabase.co`
+   - `SUPABASE_ANON_KEY` — anon public key (never `service_role`)
+3. Optionally run **Actions** → **Keep Supabase Alive** → **Run workflow** to test
+
+Do **not** rely on `pg_cron` inside the database for this: if the project pauses, those jobs stop too. An external scheduler (GitHub Actions) is required.
+
+Paid plans are never auto-paused for inactivity.
+
 ## Next step
 
 Detailed installation: **[SETUP.md](./SETUP.md)**
